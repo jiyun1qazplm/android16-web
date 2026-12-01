@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Android 16 · 浏览器（高配）</title>
+<style>
+  :root{ color-scheme:dark; --bg:#0b0d10; --fg:#e8eaed; --dim:#9aa0a6; --line:#23262b; }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Noto Sans SC",sans-serif;overflow:hidden}
+  #shell{position:fixed;inset:0;display:flex;flex-direction:column}
+  #bar{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));
+       background:#101317;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);flex:0 0 auto}
+  #bar b{color:var(--fg);font-size:12px;font-weight:600}
+  #bar .tag{font-size:10px;padding:2px 6px;border-radius:6px;background:#1d2c4a;color:#8ab4ff;border:1px solid #29406b}
+  #bar .grow{flex:1}
+  #bar a,#bar button{all:unset;cursor:pointer;color:var(--dim);padding:5px 9px;border:1px solid var(--line);
+       border-radius:8px;font-size:12px;background:#15181d}
+  #bar a:active,#bar button:active{background:#1c2027;color:var(--fg)}
+  iframe{flex:1;width:100%;border:0;background:#000}
+  #hint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+        background:#15181df2;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+        backdrop-filter:blur(10px);font-size:13px;line-height:1.65;box-shadow:0 10px 40px #000a;z-index:9;
+        max-height:70vh;overflow:auto}
+  #hint h3{margin:0 0 8px;font-size:13px;font-weight:600}
+  #hint ol{margin:0;padding-left:18px;color:var(--dim)}
+  #hint li{margin:3px 0}
+  #hint kbd{background:#23262b;border-radius:4px;padding:1px 5px;font-size:11px;color:var(--fg);font-family:ui-monospace,monospace}
+  #hint .x{position:absolute;top:8px;right:10px;color:var(--dim);cursor:pointer;font-size:18px;line-height:1}
+  #hint table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
+  #hint th,#hint td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);color:var(--dim)}
+  #hint td b{color:#7ee787;font-weight:600}
+  #hint .warn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:#c8a24a;font-size:12px}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="bar">
+    <b>Android 16</b><span class="tag">高配</span>
+    <span class="grow"></span>
+    <button id="full">全屏</button>
+    <a href="https://v64-2ys.pages.dev/" target="_blank" rel="noopener">原版</a>
+  </div>
+  <iframe id="vm" src="app/index.html"
+          allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; gamepad"
+          referrerpolicy="no-referrer"></iframe>
+</div>
+
+<div id="hint">
+  <span class="x" id="closeHint">×</span>
+  <h3>已为你调高的默认配置</h3>
+  <table>
+    <tr><td>处理器</td><td><b>8 核</b> ARM64（上游默认 4 核）</td></tr>
+    <tr><td>内存</td><td><b>3072 MB</b>（上游默认 1536 MB）</td></tr>
+    <tr><td>存储空间</td><td><b>8 GiB</b>（可选到 16 GiB）</td></tr>
+    <tr><td>多核并行</td><td><b>已开启</b>（独立线程跑每核）</td></tr>
+  </table>
+  <h3>开始</h3>
+  <ol>
+    <li>点 <kbd>New machine</kbd></li>
+    <li>系统选 <kbd>Android 16</kbd></li>
+    <li>点 <kbd>Create</kbd>，等下载 1 GB 镜像并开机</li>
+  </ol>
+  <div class="warn">首次开机项目文档标注「4 核约 20 分钟」，手机只会更慢，请插电。存储上限 16 GiB 是界面硬上限，不是我没开。</div>
+</div>
+
+<script>
+  document.getElementById('closeHint').onclick = () => document.getElementById('hint').remove();
+  document.getElementById('full').onclick = () => {
+    const el = document.documentElement;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else el.requestFullscreen?.().catch(()=>{});
+  };
+</script>
+</body>
+</html>

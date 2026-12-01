@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>v86</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="description" content="Virtual machines in your browser: make one, install a system from a CD or floppy, start it again later">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="192.png">
+<link rel="apple-touch-icon" href="192.png">
+<!-- the VM manager (docs/plan/vm-manager-plan.md) -->
+<script type="importmap">{ "imports": { "v86": "./build/libv86.mjs?94cd510de9dbdd3afc93" } }</script>
+<link rel="stylesheet" href="src/app/app.css?94cd510de9dbdd3afc93">
+<script type="module" src="build/v86_app.js?94cd510de9dbdd3afc93"></script>
+<body>
+<div id="app"></div>
+<footer>
+    <a href="https://github.com/speedyHKjournalist/v64/blob/master/Readme.md">Readme</a>
+    &mdash;
+    <code>Version: <a id="version" href="https://github.com/speedyHKjournalist/v64/commit/65cf15fdfcc6aa0b46419a0b696b87d1fab10aca">94cd510de9dbdd3afc93</a></code>
+</footer>
